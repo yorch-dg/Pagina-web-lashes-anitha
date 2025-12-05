@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANITHA lashes | Artista de Pestañas</title>
+    <meta name="description" content="Especialista en extensiones de pestañas. Luce una mirada espectacular con nuestras aplicaciones de técnica clásica, híbrida y de volumen.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Hoja de Estilos -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Swiper.js CSS (para el carrusel) -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <!-- Estilos para el carrusel de la galería -->
+    <style>
+        /* Aplicar la fuente Playfair Display a títulos y encabezados */
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* --- Estilos para el Título Animado --- */
+        .hero-content h1 {
+            color: #fff;
+            background-color: rgba(187, 176, 176, 0.5); /* Fondo oscuro semitransparente para mayor contraste */
+            padding: 1rem 2rem; /* Espaciado interno para que el fondo sea más grande que el texto */
+            border-radius: 10px; /* Bordes redondeados para un look más suave */
+            display: inline-block; /* Para que el fondo se ajuste al contenido y no ocupe todo el ancho */
+            text-transform: uppercase;
+            font-size: 56px; /* Aumentamos el tamaño de la fuente */
+            margin: 0;
+            line-height: 62px; /* Aumentamos la altura de línea en proporción */
+            letter-spacing: 2px;
+            font-family: 'Fjalla One', sans-serif; /* Fuente específica para el título */            
+        }
+
+        .title span {
+            display: block;
+            float: left;
+            text-shadow: #533d4a 1px 1px, #533d4a 2px 2px, #533d4a 3px 3px, #533d4a 4px 4px, #533d4a 5px 5px, #533d4a 6px 6px;
+            min-width: 10px;
+            min-height: 10px;
+            position: relative;
+        }
+
+        /* Nueva clase para el estado final del texto animado */
+        .text-final-state span {
+            color: #fff !important; /* Forzamos el color a blanco para que resalte */
+            text-shadow: 0 0 5px rgba(255, 255, 255, 0.5), 0 0 10px rgba(255, 255, 255, 0.5); /* Un brillo suave */
+        }
+
+        /* Colores para cada línea del título */
+        .title-1, .title-2 {
+            display: block; /* Hacemos que cada línea sea un bloque separado */
+            color: #F472B6; /* Un rosa vibrante y moderno */
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5), 0 0 15px rgb(220, 12, 126), 0 0 25px rgba(255, 255, 255, 0.5); /* Brillo intenso y marcado */
+        }
+        .title-2 {
+            margin-top: 5px; /* Pequeño espacio entre las dos líneas del título */
+            color: #FFFFFF; /* Blanco puro para máximo contraste y elegancia */
+        }
+        .subtitle-1, .subtitle-2 {
+            color: #000; /* Color negro para el subtítulo */
+        }
+
+        /* Estilo llamativo para el subtítulo del hero */
+        #hero p {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem; /* Aumentar el tamaño para que sea más legible y destacado */
+            margin-top: 10rem; /* Aumentar más el espacio para dar protagonismo al título */
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.7); /* Sombra para mejorar la legibilidad */
+        }
+
+        /* Estilos para la sección Hero con imagen de fondo */
+        #hero {
+            position: relative; /* Necesario para el overlay */
+            background-image: url('img/pestañas.png');
+            background-size: cover;
+            background-position: center;
+            color: #470a0a; /* Color de texto blanco para legibilidad */
+            text-align: center;
+        }
+        .hero-content {
+            padding-top: 5rem; /* Ajusta este valor para subir o bajar el título */
+        }
+
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Usamos un degradado radial para enfocar la atención en el centro */
+            background: radial-gradient(circle, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.4) 70%, rgba(0, 0, 0, 0.2) 100%);
+        }
+
+        #galeria .swiper-container {
+            width: 100%;
+            max-width: 900px; /* Ancho máximo del carrusel */
+            padding-top: 50px;
+            padding-bottom: 50px;
+            margin: 0 auto; /* Centra el carrusel horizontalmente */
+        }
+
+        #galeria .swiper-slide {
+            width: 300px; /* Ancho de cada slide */
+            height: 400px; /* Altura de cada slide */
+        }
+
+        #galeria .swiper-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Esto asegura que la imagen cubra el slide sin deformarse */
+            border-radius: 10px; /* Bordes redondeados para un look más suave */
+        }
+
+        /* Solución para evitar el scroll horizontal */
+        body {
+            overflow-x: hidden;
+        }
+
+        /* --- Estilos para los iconos de redes sociales --- */
+        .social-icon svg {
+            width: 24px; /* Tamaño de los iconos */
+            height: 24px;
+            transition: transform 0.3s ease; /* Transición suave al pasar el mouse */
+        }
+        .social-icon a:hover svg {
+            transform: scale(1.2); /* Agrandar el icono al pasar el mouse */
+        }
+        /* Color para el icono de Instagram */
+        .social-icon a[aria-label="Instagram"] svg {
+            fill: url(#instagram-gradient); /* Usamos un degradado definido abajo */
+        }
+        /* Color para el icono de Facebook */
+        .social-icon a[aria-label="Facebook"] svg {
+            fill: #1877F2; /* Azul oficial de Facebook */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="nav-logo">Lashes ANITHA </a>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="#servicios" class="nav-link btn-4"><span>Servicios</span></a></li>
+                <li class="nav-item"><a href="#galeria" class="nav-link btn-4"><span>Galería</span></a></li>
+                <li class="nav-item"><a href="#sobre-mi" class="nav-link btn-4"><span>Sobre Mí</span></a></li>
+                <li class="nav-item social-icon">
+                    <a href="https://www.instagram.com/anitha_lashess?igsh=MWE2dWpnOTlxMDN5cg==" target="_blank" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                            <defs>
+                                <linearGradient id="instagram-gradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#feda75;" />
+                                    <stop offset="25%" style="stop-color:#fa7e1e;" />
+                                    <stop offset="50%" style="stop-color:#d62976;" />
+                                    <stop offset="75%" style="stop-color:#962fbf;" />
+                                    <stop offset="100%" style="stop-color:#4f5bd5;" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163m0-2.163C8.74 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.74 0 12s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.74 24 12 24s3.667-.014 4.947-.072c4.358-.2 6.78-2.618 6.98-6.98.058-1.28.072-1.687.072-4.947s-.014-3.667-.072-4.947c-.2-4.358-2.618-6.78-6.98-6.98C15.667.014 15.26 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"/>
+                        </svg>
+                    </a>
+                </li>
+                <li class="nav-item social-icon">
+                    <a href="https://www.facebook.com/share/17SWcCHYYb/" target="_blank" aria-label="Facebook">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22.675 0h-21.35C.59 0 0 .59 0 1.325v21.35C0 23.41.59 24 1.325 24H12.82v-9.29H9.69v-3.62h3.13V8.41c0-3.1 1.89-4.79 4.66-4.79 1.32 0 2.46.1 2.79.14v3.24h-1.92c-1.5 0-1.8.72-1.8 1.77v2.31h3.59l-.47 3.62h-3.12V24h5.74c.73 0 1.32-.59 1.32-1.32V1.32C24 .59 23.4.59 22.675 0z"/></svg>
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Hero -->
+        <section id="hero">
+            <div class="hero-content">
+                <h1>
+                    <span class="title-1">Miradas que enamoran,</span><span class="title-2">pestañas que definen.</span>
+                </h1>
+                <p>
+                    <span class="subtitle-1">Realza tu belleza natural</span><br><span class="subtitle-2">con extensiones de pestañas de alta calidad.</span>
+                </p>                
+                <a href="#contacto" class="btn btn-1">
+                    <svg>
+                      <rect x="0" y="0" fill="none" width="100%" height="100%"/>
+                    </svg>
+                   Reserva tu cita ahora
+                  </a>
+            </div>
+        </section>
+
+        <!-- Sección Servicios -->
+        <section id="servicios" class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <h3>Pestañas Clásicas</h3>
+                    <p class="precio">$300</p>
+                    <p>Un look natural y elegante. Se aplica una extensión por cada pestaña natural.</p>
+                </div>
+                <div class="servicio-card">
+                    <h3>Pestañas Híbridas</h3>
+                    <p class="precio">$350</p>
+                    <p>La combinación perfecta entre la técnica clásica y de volumen para más densidad.</p>
+                </div>
+                <div class="servicio-card">
+                    <h3>Pestañas de Volumen</h3>
+                    <p class="precio">$350
+                    </p>
+                    <p>Para una mirada dramática y glamurosa. Se aplican abanicos de extensiones ligeras.</p>
+                </div>
+                <div class="servicio-card">
+                    <h3>Pestañas Mega Volumen</h3>
+                    <p class="precio">$400</p>
+                    <p>El look más dramático y denso, ideal para quienes buscan una mirada impactante y llena de glamour.</p>
+                </div>
+                <div class="servicio-card">
+                    <h3>Pestañas Wispy </h3>
+                    <p class="precio">$450</p>
+                    <p>Un estilo texturizado con "picos" de longitud variada para un efecto moderno y llamativo.</p>
+                </div>
+                <div class="servicio-card">
+                    <h3>Pestañas Volumen 2D</h3>
+                    <p class="precio">$380</p>
+                    <p>Añade un volumen sutil y delicado, aplicando dos extensiones ligeras por cada pestaña natural.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Galería -->
+        <section id="galeria" class="container">
+            <h2>Nuestros Trabajos</h2>
+            <!-- Contenedor del Carrusel Swiper -->
+            <div class="swiper-container">
+                <div class="swiper-wrapper">
+                    <!-- Slides (Imágenes) -->
+                    <div class="swiper-slide"><img src="img/1.jpeg" alt="Aplicación de pestañas clásicas"></div>
+                    <div class="swiper-slide"><img src="img/2.jpeg" alt="Aplicación de pestañas híbridas"></div>
+                    <div class="swiper-slide"><img src="img/3.jpeg" alt="Aplicación de pestañas de volumen"></div> 
+                    <div class="swiper-slide"><img src="img/4.jpeg" alt="Detalle de ojo con extensiones"></div>
+                    <div class="swiper-slide"><img src="img/1.jpeg" alt="Aplicación de pestañas clásicas"></div>
+                    <div class="swiper-slide"><img src="img/2.jpeg" alt="Aplicación de pestañas híbridas"></div>
+                    <div class="swiper-slide"><img src="img/3.jpeg" alt="Aplicación de pestañas de volumen"></div> 
+                    <div class="swiper-slide"><img src="img/1.jpeg" alt="Aplicación de pestañas clásicas"></div>
+                    <div class="swiper-slide"><img src="img/2.jpeg" alt="Aplicación de pestañas híbridas"></div>
+                    <div class="swiper-slide"><img src="img/3.jpeg" alt="Aplicación de pestañas de volumen"></div> 
+                </div>
+                <!-- Paginación (los puntos inferiores) -->
+                <div class="swiper-pagination"></div>
+            </div>
+        </section>
+
+        <!-- Sección Sobre Mí -->
+        <section id="sobre-mi" class="container">
+            <div class="sobre-mi-content">
+                <img src="img/logo.jpeg" alt="Foto de anitha lashes" class="profile-pic ">
+                <div>
+                    <h2>Hola, soy Anita Morales</h2>
+                    <p>"ANITHA Lashes nació de una pasión por resaltar la belleza natural de cada mujer. 
+                        Lo que empezó como un hobby entre amigas, hoy es un servicio profesional que combina técnica,
+                         productos de calidad y una experiencia relajante. 💖 Aquí no solo aplicamos pestañas, creamos miradas que inspiran seguridad y confianza."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Testimonios -->
+        <section id="testimonios" class="container">
+            <h2>Lo que dicen nuestras clientas</h2>
+            <div class="testimonio">
+                <blockquote>
+                    "¡El mejor servicio de pestañas! anitha es súper profesional y mis pestañas quedaron espectaculares. ¡100% recomendada!"
+                </blockquote>
+                <cite>- natalia durazno</cite>
+            </div>
+             <div class="testimonio">
+                <blockquote>
+                    "Me encantó el resultado, muy natural y duradero. El lugar es muy cómodo y la atención es de primera."
+                </blockquote>
+                <cite>- hermelinda gonzalez</cite>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto" class="container">
+            <h2>Agenda tu Cita</h2>
+            <p>Contáctame por WhatsApp para una atención más rápida o envíame un mensaje.</p>
+            <a href="https://wa.me/message/KEVMSJODK74OD1" class="whatsapp-button" target="_blank">Contactar por WhatsApp</a>
+            <p>O visita mi estudio en:</p>
+            <p><strong>El Sauz Tequisquiapan</strong></p>
+            <!-- Opcional: Mapa de Google -->
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14983.33188145233!2d-100.0398658447998!3d20.55353979999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d306f155555555%3A0x48a527393de53e9!2sEl%20Sauz%2C%20Tequisquiapan%2C%20Qro.!5e0!3m2!1ses-419!2smx!4v1716333301234!5m2!1ses-419!2smx" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 anitha lashes. Todos los derechos reservados.</p>
+        <div class="social-links"></div>
+    </footer>
+
+    <!-- Swiper.js JS (para el carrusel) -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+
+    <!-- Librerías para la animación del título -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lettering.js/0.7.0/jquery.lettering.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+
+    <script src="scrips.js"></script>
+
+    <!-- Script de inicialización de Swiper -->
+    <script>
+        // --- Script para el título animado ---
+        function runTitleAnimation() {
+            // Divide cada título en letras
+            $(".title-1, .title-2, .subtitle-1, .subtitle-2").lettering();
+
+            // Animación
+            var title1 = new TimelineMax();
+            title1.staggerFromTo(".title-1 span", 0.5,
+            {ease: Back.easeOut.config(1.7), opacity: 0, bottom: -80},
+            {ease: Back.easeOut.config(1.7), opacity: 1, bottom: 0}, 0.05, "+=0.2") // Pequeña pausa antes de empezar
+            .staggerFromTo(".title-2 span", 0.5,
+            {ease: Back.easeOut.config(1.7), opacity: 0, bottom: -80},
+            {ease: Back.easeOut.config(1.7), opacity: 1, bottom: 0}, 0.05, "+=0.2") // Pausa después de la primera línea
+            .staggerFromTo(".subtitle-1 span", 0.4,
+            {ease: Back.easeOut.config(1.7), opacity: 0, bottom: -80},
+            {ease: Back.easeOut.config(1.7), opacity: 1, bottom: 0}, 0.04, "+=0.2") // Pausa y animación más rápida para el subtítulo
+            .staggerFromTo(".subtitle-2 span", 0.4,
+            {ease: Back.easeOut.config(1.7), opacity: 0, bottom: -80},
+            {ease: Back.easeOut.config(1.7), opacity: 1, bottom: 0, onComplete: function() {
+                // Al final de toda la animación...
+                const elements = $(".title-1, .title-2, .subtitle-1, .subtitle-2");
+                
+                // 1. Añadimos el estado brillante
+                elements.addClass("text-final-state");
+
+                // 2. Después de 2 segundos, lo quitamos para volver al color original
+                setTimeout(function() {
+                    elements.removeClass("text-final-state");
+                }, 2000); // 2000 milisegundos = 2 segundos
+
+            }}, 0.04, "+=0.1"); // Pausa final
+        }
+
+        // Ejecutar la animación cuando el documento esté listo
+        $(document).ready(function() {
+            // Esperamos un poco para que todo cargue
+            setTimeout(function() {
+                runTitleAnimation();
+            }, 500);
+        });
+
+
+        // --- Script de inicialización de Swiper ---
+        const swiper = new Swiper('.swiper-container', {
+            // Opciones para un carrusel más dinámico
+            effect: 'coverflow', // Efecto de transición 3D
+            grabCursor: true,
+            centeredSlides: true,
+            slidesPerView: 'auto',
+            loop: true, // Para que el carrusel sea infinito
+            autoplay: {
+                delay: 2500, // Tiempo en milisegundos entre cada slide
+                disableOnInteraction: false, // La reproducción automática no se detiene con la interacción del usuario
+            },
+            coverflowEffect: {
+                rotate: 50,
+                stretch: 0,
+                depth: 100,
+                modifier: 1,
+                slideShadows: true,
+            },
+            pagination: {
+                el: '.swiper-pagination',
+                clickable: true,
+            },
+        });
+    </script>
+</body>
+</html>
